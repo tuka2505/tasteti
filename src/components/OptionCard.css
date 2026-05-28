@@ -1,0 +1,123 @@
+/* src/components/OptionCard.css */
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-xl);
+  padding: 22px 24px;
+  cursor: pointer;
+  transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  min-height: 90px;
+  height: 100%;
+}
+
+/* Color sweep on hover */
+.option-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 90, 60, 0.06), rgba(43, 108, 246, 0.06));
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.option-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: var(--el-2);
+}
+.option-card:hover::before {
+  opacity: 1;
+}
+.option-card:hover .option-card__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+.option-card:hover .option-card__letter {
+  background: var(--ink);
+  color: var(--on-primary);
+  border-color: var(--ink);
+}
+
+.option-card--selected {
+  border: 2px solid var(--ink);
+  padding: 21px 23px;
+  background: var(--ink);
+  color: var(--on-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--el-3);
+}
+.option-card--selected::before {
+  opacity: 0;
+}
+.option-card--selected .option-card__letter {
+  background: var(--brand-coral);
+  color: #fff;
+  border-color: var(--brand-coral);
+}
+.option-card--selected .option-card__label {
+  color: var(--on-primary);
+}
+.option-card--selected .option-card__arrow {
+  opacity: 1;
+  color: var(--on-primary);
+  transform: translateX(0);
+}
+
+.option-card__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.option-card:focus-within {
+  outline: 2px solid var(--brand-blue-deep);
+  outline-offset: 2px;
+}
+
+.option-card__letter {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  transition: all 220ms ease;
+  position: relative;
+  z-index: 1;
+}
+
+.option-card__label {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 220ms ease;
+}
+
+.option-card__arrow {
+  position: relative;
+  z-index: 1;
+  font-size: 18px;
+  color: var(--steel);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 220ms ease;
+}
