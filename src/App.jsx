@@ -1,5 +1,5 @@
 // src/App.jsx
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -7,6 +7,7 @@ import {
   useNavigate,
   useParams,
   useSearchParams,
+  useLocation,
   Navigate,
 } from "react-router-dom";
 
@@ -125,28 +126,26 @@ function QuizFlow() {
 function ResultRoute() {
   const { typeId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const [resultState, setResultState] = useState(null);
+  const type = useMemo(
+    () => Object.values(types).find((t) => t.id === typeId),
+    [typeId]
+  );
 
-  useEffect(() => {
-    const state = window.history.state?.usr;
-    if (state?.result && state.result.type?.id === typeId) {
-      setResultState(state.result);
-      return;
-    }
-    const type = Object.values(types).find((t) => t.id === typeId);
-    if (!type) return;
-    setResultState({
+  const resultState = useMemo(() => {
+    if (!type) return null;
+    const passed = location.state?.result;
+    if (passed && passed.type?.id === typeId) return passed;
+    return {
       type,
       displayBrands: getTypeBrandsForResult(type),
       axisScores: null,
       key: null,
-    });
-  }, [typeId]);
+    };
+  }, [type, typeId, location.state]);
 
-  const type = Object.values(types).find((t) => t.id === typeId);
   if (!type) return <Navigate to="/" replace />;
-  if (!resultState) return <LoadingScreen />;
 
   return (
     <ResultScreen
