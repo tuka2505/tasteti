@@ -69,7 +69,10 @@ export default function StartScreen({ onStart }) {
           <h1 className="start-hero fade-in-up" style={{ animationDelay: "180ms" }}>
             <span className="start-hero__line1 wordmark-shimmer">TasteTI</span>
             <span className="start-hero__line2 t-hero">
-              나도 몰랐던 나의 숨은 취향, <em className="start-hero__em">단 10문항.</em>
+              <span className="start-hero__phrase">나도 몰랐던 나의 숨은 취향,</span>
+              <span className="start-hero__phrase">
+                <em className="start-hero__em">단 10문항.</em>
+              </span>
             </span>
           </h1>
 
@@ -80,6 +83,28 @@ export default function StartScreen({ onStart }) {
             나만의 무언가를 찾고 계신가요? TasteTI가 도와드릴게요.
           </p>
 
+          {/* Stats strip — adds substance & sets expectation */}
+          <ul
+            className="start-stats fade-in-up"
+            style={{ animationDelay: "380ms" }}
+            aria-label="TasteTI 한눈에 보기"
+          >
+            <li className="start-stats__item">
+              <span className="start-stats__num">8</span>
+              <span className="start-stats__label">취향 유형</span>
+            </li>
+            <li className="start-stats__sep" aria-hidden="true" />
+            <li className="start-stats__item">
+              <span className="start-stats__num">30<small>+</small></span>
+              <span className="start-stats__label">큐레이션 브랜드</span>
+            </li>
+            <li className="start-stats__sep" aria-hidden="true" />
+            <li className="start-stats__item">
+              <span className="start-stats__num">90<small>초</small></span>
+              <span className="start-stats__label">진단 소요</span>
+            </li>
+          </ul>
+
           <div
             className="start-cta-wrap fade-in-up"
             style={{ animationDelay: "440ms" }}
@@ -88,7 +113,7 @@ export default function StartScreen({ onStart }) {
               <span className="start-cta-text">테스트 시작하기</span>
               <span className="start-cta-arrow" aria-hidden="true">→</span>
             </PillButton>
-            <span className="t-caption start-cta-meta">약 90초 소요 · 8가지 유형</span>
+            <span className="t-caption start-cta-meta">무료 · 회원가입 없음 · 결과 공유 가능</span>
           </div>
 
           {/* Scroll hint indicator */}

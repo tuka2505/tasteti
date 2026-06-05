@@ -1,6 +1,7 @@
 /* src/components/ResultScreen.css */
 .result-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--surface-soft);
   padding-bottom: 64px;
   position: relative;
@@ -70,6 +71,35 @@
   min-height: 460px;
   display: flex;
   flex-direction: column;
+  isolation: isolate;
+}
+
+/* Soft diagonal shine sweep — premium gloss */
+.result-hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.10) 48%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.10) 52%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  animation: heroSheen 9s ease-in-out infinite;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 0;
+}
+@keyframes heroSheen {
+  0%   { background-position: 120% 0; opacity: 0; }
+  15%  { opacity: 1; }
+  55%  { background-position: -20% 0; opacity: 1; }
+  70%  { opacity: 0; }
+  100% { background-position: -20% 0; opacity: 0; }
 }
 
 .result-hero-overlay {
@@ -221,6 +251,9 @@
   overflow: hidden;
   position: relative;
   z-index: 1;
+  /* fade edges so marquee dissolves into the card gradient */
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
 }
 .result-hero-marquee__track {
   display: flex;
@@ -364,9 +397,93 @@
   padding-top: 8px;
 }
 
+/* Compatibility CTA card */
+.result-match-cta {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, #FFF7F4 0%, #F4F7FF 100%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-xxl);
+  position: relative;
+  overflow: hidden;
+}
+.result-match-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 90, 60, 0.10), transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(43, 108, 246, 0.10), transparent 55%);
+  pointer-events: none;
+}
+.result-match-cta__copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.result-match-cta__eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--brand-coral);
+}
+.result-match-cta__title {
+  font-size: clamp(17px, 2.4vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+  word-break: keep-all;
+  line-height: 1.35;
+}
+.result-match-cta__desc {
+  font-size: 13.5px;
+  color: var(--slate);
+  line-height: 1.55;
+  word-break: keep-all;
+  margin: 0;
+}
+.result-match-cta__btn {
+  position: relative;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+/* Screen-reader-only live region for copy feedback */
+.result-sr-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
 @media (max-width: 600px) {
   .result-top { padding: 16px 20px; }
   .result-hero-card { padding: 36px 28px 0 28px; min-height: 420px; }
   .result-hero-marquee { margin: 0 -28px; }
   .result-brands-grid { grid-template-columns: 1fr; }
+  .result-cta-wrap { gap: 8px; }
+  .result-match-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 22px;
+    gap: 16px;
+  }
+  .result-match-cta__btn {
+    width: 100%;
+    justify-content: center;
+  }
 }

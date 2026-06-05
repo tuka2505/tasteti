@@ -8,22 +8,109 @@
 }
 
 .progress-bar-track {
+  position: relative;
   flex: 1;
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+/* The thin track line */
+.progress-bar-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
   height: 4px;
+  transform: translateY(-50%);
   background: var(--hairline);
   border-radius: var(--r-full);
-  overflow: hidden;
 }
 
 .progress-bar-fill {
-  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 4px;
   background: var(--ink);
   border-radius: var(--r-full);
-  transition: width 200ms ease;
+  transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.progress-bar-dots {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progress-bar-dot {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.progress-bar-dot:disabled { cursor: default; }
+.progress-bar-dot.is-clickable { cursor: pointer; }
+
+.progress-bar-dot__inner {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hairline);
+  border: 2px solid var(--surface-soft);
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.progress-bar-dot.is-done .progress-bar-dot__inner {
+  background: var(--ink);
+}
+
+.progress-bar-dot.is-current .progress-bar-dot__inner {
+  background: var(--ink);
+  transform: scale(1.5);
+  box-shadow: 0 0 0 4px rgba(24, 30, 37, 0.12);
+}
+
+.progress-bar-dot.is-clickable:hover .progress-bar-dot__inner {
+  transform: scale(1.4);
+  background: var(--ink);
+}
+.progress-bar-dot.is-clickable.is-current:hover .progress-bar-dot__inner {
+  transform: scale(1.6);
+}
+
+.progress-bar-dot.is-clickable:focus-visible .progress-bar-dot__inner {
+  box-shadow: 0 0 0 3px var(--brand-coral);
 }
 
 .progress-bar-label {
   color: var(--steel);
   min-width: 36px;
   text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .progress-bar-dot { width: 18px; height: 18px; }
+  .progress-bar-dot__inner { width: 6px; height: 6px; }
+  .progress-bar-dot.is-current .progress-bar-dot__inner { transform: scale(1.6); }
 }

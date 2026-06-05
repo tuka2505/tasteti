@@ -1,6 +1,7 @@
 /* src/components/LoadingScreen.css */
 .loading-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--canvas);
   display: flex;
   align-items: center;

@@ -1,6 +1,7 @@
 /* src/components/QuizScreen.css */
 .quiz-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--surface-soft);
   position: relative;
   overflow: hidden;
@@ -49,12 +50,36 @@
   color: var(--ink);
 }
 
+/* When the logo is rendered as a button (clickable to go home) */
+.quiz-logo--btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 150ms ease;
+}
+.quiz-logo--btn:hover { opacity: 0.7; }
+.quiz-logo--btn:focus-visible {
+  outline: 2px solid var(--brand-coral);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 .quiz-logo__dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--brand-coral);
   box-shadow: 0 0 0 3px rgba(255, 90, 60, 0.18);
+}
+
+/* Top-right cluster: step pill + home button */
+.quiz-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .quiz-step-pill {
@@ -66,6 +91,34 @@
   padding: 7px 16px;
   border-radius: var(--r-full);
   font-variant-numeric: tabular-nums;
+}
+
+.quiz-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.quiz-home-btn:hover {
+  background: var(--ink);
+  color: var(--on-primary);
+  border-color: var(--ink);
+}
+.quiz-home-btn:active { transform: scale(0.94); }
+.quiz-home-btn:focus-visible {
+  outline: 2px solid var(--brand-coral);
+  outline-offset: 2px;
 }
 
 /* Main */
@@ -157,4 +210,7 @@
   .quiz-options { grid-template-columns: 1fr; }
   .quiz-top { padding: 16px 20px; }
   .quiz-hint { display: none; }
+  .quiz-top-right { gap: 8px; }
+  .quiz-step-pill { padding: 6px 12px; font-size: 11px; letter-spacing: 0.12em; }
+  .quiz-home-btn { width: 32px; height: 32px; }
 }

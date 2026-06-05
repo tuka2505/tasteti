@@ -1,5 +1,6 @@
 // src/components/ResultScreen.jsx
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import html2canvas from "html2canvas";
 import BrandCard from "./BrandCard.jsx";
 import PillButton from "./PillButton.jsx";
@@ -8,6 +9,18 @@ import "./ResultScreen.css";
 export default function ResultScreen({ result, onRestart }) {
   const { type, displayBrands } = result;
   const captureRef = useRef(null);
+  const [copyState, setCopyState] = useState("idle"); // "idle" | "copied" | "error"
+
+  // Reflect this type on the document <title> so browser tabs / shared link
+  // previews (in apps that read the title at runtime) show the right value.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const prev = document.title;
+    document.title = `${type.name} · TasteTI`;
+    return () => {
+      document.title = prev;
+    };
+  }, [type.name]);
 
   async function handleSaveImage() {
     if (!captureRef.current) return;
@@ -24,6 +37,33 @@ export default function ResultScreen({ result, onRestart }) {
     } catch (err) {
       console.error("html2canvas error:", err);
       alert("저장에 실패했어요. 스크린샷을 이용해 주세요.");
+    }
+  }
+
+  async function handleCopyLink() {
+    // Build a per-type shareable URL: e.g. https://lena-tasteti.vercel.app/r/type3
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "";
+    const shareUrl = `${origin}/r/${type.id}`;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(shareUrl);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = shareUrl;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      setCopyState("copied");
+      setTimeout(() => setCopyState("idle"), 1800);
+    } catch (err) {
+      console.error("clipboard error:", err);
+      setCopyState("error");
+      setTimeout(() => setCopyState("idle"), 2000);
     }
   }
 
@@ -159,10 +199,51 @@ export default function ResultScreen({ result, onRestart }) {
             <span>결과 이미지 저장</span>
             <span style={{ marginLeft: 8 }} aria-hidden="true">↓</span>
           </PillButton>
-          <PillButton variant="secondary" onClick={onRestart}>
+          <PillButton variant="secondary" onClick={handleCopyLink}>
+            <span>
+              {copyState === "copied"
+                ? "복사 완료 ✓"
+                : copyState === "error"
+                ? "복사 실패"
+                : "링크 복사"}
+            </span>
+            {copyState === "idle" && (
+              <span style={{ marginLeft: 8 }} aria-hidden="true">⎘</span>
+            )}
+          </PillButton>
+          <PillButton variant="tertiary" onClick={onRestart}>
             다시 테스트하기
           </PillButton>
         </div>
+
+        {/* Compatibility CTA — separate row, fashion-magazine style */}
+        <div
+          className="result-match-cta fade-in-up"
+          style={{ animationDelay: "520ms" }}
+        >
+          <div className="result-match-cta__copy">
+            <span className="result-match-cta__eyebrow">NEXT</span>
+            <h4 className="result-match-cta__title">
+              이 사람과 우린 얼마나 잘 맞을까?
+            </h4>
+            <p className="result-match-cta__desc">
+              친구·연인의 결과 유형 ID를 입력해 둘의 취향 궁합도를 확인해 보세요.
+            </p>
+          </div>
+          <Link
+            to={`/match?a=${type.id}`}
+            className="pill-btn pill-btn--tertiary result-match-cta__btn"
+          >
+            취향 궁합 보기
+            <span style={{ marginLeft: 8 }} aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        {/* Live region for copy state */}
+        <span className="result-sr-live" role="status" aria-live="polite">
+          {copyState === "copied" && "링크가 복사되었습니다."}
+          {copyState === "error" && "링크 복사에 실패했습니다."}
+        </span>
       </div>
     </div>
   );

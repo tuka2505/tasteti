@@ -9,9 +9,12 @@ export default function QuizScreen({
   question,
   currentIndex,
   total,
+  answers,
   currentAnswer,
   onSelect,
   onPrev,
+  onJumpTo,
+  onGoHome,
 }) {
   const questionRef = useRef(null);
   const [transitioning, setTransitioning] = useState(false);
@@ -29,6 +32,17 @@ export default function QuizScreen({
     setTimeout(() => onSelect(option), 220);
   }
 
+  function handleHomeClick() {
+    if (!onGoHome) return;
+    // Only confirm if user has actually started answering
+    const hasAnswered = Array.isArray(answers) && answers.some((a) => a !== null);
+    if (hasAnswered) {
+      const ok = window.confirm("처음으로 돌아가면 지금까지의 답변이 사라져요. 계속할까요?");
+      if (!ok) return;
+    }
+    onGoHome();
+  }
+
   return (
     <div className="quiz-screen">
       {/* Ambient corner blob */}
@@ -38,18 +52,61 @@ export default function QuizScreen({
 
       {/* Top brand bar */}
       <header className="quiz-top">
-        <span className="quiz-logo">
+        <button
+          type="button"
+          className="quiz-logo quiz-logo--btn"
+          onClick={handleHomeClick}
+          aria-label="처음 화면으로 돌아가기"
+        >
           <span className="quiz-logo__dot" />
           TasteTI
-        </span>
-        <span className="quiz-step-pill">
-          Q{String(currentIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-        </span>
+        </button>
+
+        <div className="quiz-top-right">
+          <span className="quiz-step-pill">
+            Q{String(currentIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </span>
+          <button
+            type="button"
+            className="quiz-home-btn"
+            onClick={handleHomeClick}
+            aria-label="처음 화면으로 돌아가기"
+            title="처음으로"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3 11.5L12 4l9 7.5"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M5.5 10v9.5h4v-6h5v6h4V10"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
       </header>
 
       <main className="quiz-main">
         <div className="container quiz-container" key={animKey}>
-          <ProgressBar current={currentIndex + 1} total={total} />
+          <ProgressBar
+            current={currentIndex + 1}
+            total={total}
+            answers={answers}
+            onJumpTo={onJumpTo}
+          />
 
           <div className="quiz-q-block">
             <span className="quiz-q-index" aria-hidden="true">
@@ -95,7 +152,9 @@ export default function QuizScreen({
               <span />
             )}
             <span className="t-caption quiz-hint">
-              선택하면 자동으로 다음 질문으로
+              {currentAnswer
+                ? "다른 보기를 누르면 답변이 바뀝니다"
+                : "선택하면 자동으로 다음 질문으로"}
             </span>
           </div>
         </div>

@@ -121,3 +121,11 @@
   transform: translateX(-6px);
   transition: all 220ms ease;
 }
+
+@media (max-width: 600px) {
+  .option-card { padding: 18px 18px; min-height: 76px; gap: 14px; }
+  .option-card--selected { padding: 17px 17px; }
+  .option-card__letter { width: 32px; height: 32px; font-size: 12px; }
+  .option-card__label { font-size: 14.5px; line-height: 1.45; }
+  .option-card__arrow { font-size: 16px; }
+}
