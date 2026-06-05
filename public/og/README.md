@@ -12,6 +12,8 @@
 
 > ✅ 유형별 결과 페이지(`/r/type1` 등)는 빌드 시 정적 HTML이 만들어집니다 ([scripts/prerenderOg.js](../../scripts/prerenderOg.js)).
 > `public/og/types/typeN.png` 파일이 있으면 자동으로 해당 유형 OG에 박히고, 없으면 메인 `og-cover.png`로 폴백합니다.
+>
+> **현재 상태:** `types/typeN.png` 8장은 아직 미생성 → 전부 메인 `og-cover.png`로 폴백 중. 사이트 안에서는 각 유형의 **유니코드 글리프**(◯ ✦ ◆ ▲ ◬ ❀ ★ ✺)가 자리표시로 들어가 있어, 실제 이미지가 도착하면 그대로 교체하면 됩니다.
 
 ## 스펙 규칙 (Kakao 공식 권장)
 

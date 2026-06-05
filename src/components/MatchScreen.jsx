@@ -124,6 +124,11 @@ function TypePicker({ label, letter, selectedId, onChange, disabledId }) {
       >
         {selected ? (
           <>
+            {selected.glyph && (
+              <span className="type-picker__preview-glyph" aria-hidden="true">
+                {selected.glyph}
+              </span>
+            )}
             <span className="type-picker__preview-num">
               {selected.id.replace("type", "").padStart(2, "0")}
             </span>
@@ -162,6 +167,11 @@ function TypePicker({ label, letter, selectedId, onChange, disabledId }) {
                 style={{ background: t.gradient }}
                 aria-hidden="true"
               />
+              {t.glyph && (
+                <span className="type-picker__option-glyph" aria-hidden="true">
+                  {t.glyph}
+                </span>
+              )}
               <span className="type-picker__option-name">{t.name}</span>
             </button>
           );
@@ -288,7 +298,11 @@ function MatchResultView({ aId, bId }) {
                 className="match-summary__chip"
                 style={{ background: a.gradient }}
                 aria-hidden="true"
-              />
+              >
+                {a.glyph && (
+                  <span className="match-summary__chip-glyph">{a.glyph}</span>
+                )}
+              </span>
               <div>
                 <span className="match-summary__eyebrow">A · {a.id.toUpperCase()}</span>
                 <h4 className="match-summary__name">{a.name}</h4>
@@ -310,7 +324,11 @@ function MatchResultView({ aId, bId }) {
                 className="match-summary__chip"
                 style={{ background: b.gradient }}
                 aria-hidden="true"
-              />
+              >
+                {b.glyph && (
+                  <span className="match-summary__chip-glyph">{b.glyph}</span>
+                )}
+              </span>
               <div>
                 <span className="match-summary__eyebrow">B · {b.id.toUpperCase()}</span>
                 <h4 className="match-summary__name">{b.name}</h4>
@@ -350,7 +368,11 @@ function TypeBadge({ type, side }) {
         className="match-typebadge__chip"
         style={{ background: type.gradient }}
         aria-hidden="true"
-      />
+      >
+        {type.glyph && (
+          <span className="match-typebadge__glyph">{type.glyph}</span>
+        )}
+      </span>
       <span className="match-typebadge__name">{type.name}</span>
     </div>
   );

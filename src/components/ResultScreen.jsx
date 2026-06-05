@@ -103,6 +103,12 @@ export default function ResultScreen({ result, onRestart }) {
               <span className="result-hero-deco__dot result-hero-deco__dot--1" />
               <span className="result-hero-deco__dot result-hero-deco__dot--2" />
               <span className="result-hero-deco__star">✦</span>
+              {/* Per-type glyph watermark — visual placeholder until the
+                  real per-type imagery (public/og/types/typeN.png) is added.
+                  Stays as a subtle background even after images arrive. */}
+              {type.glyph && (
+                <span className="result-hero-deco__glyph">{type.glyph}</span>
+              )}
             </div>
 
             <div className="result-hero-overlay" />
