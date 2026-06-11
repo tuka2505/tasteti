@@ -29,6 +29,30 @@ export default function ResultScreen({ result, onRestart }) {
         useCORS: true,
         backgroundColor: "#FAFBFC",
         scale: 2,
+        // Entrance animations use `animation-fill-mode: both`, so they hold the
+        // keyframe start state (opacity:0). html2canvas clones the node and
+        // restarts those animations at time 0, capturing a blank frame. Force
+        // the final, fully-visible state on the clone before rendering. Also
+        // neutralize CSS features html2canvas can't render (mask-image,
+        // mix-blend-mode, backdrop-filter) — they can yield a blank/garbled
+        // export on some browsers (notably mobile Safari).
+        onclone: (clonedDoc) => {
+          clonedDoc
+            .querySelectorAll(".fade-in-up, .fade-in")
+            .forEach((el) => {
+              el.style.animation = "none";
+              el.style.opacity = "1";
+              el.style.transform = "none";
+            });
+          clonedDoc.querySelectorAll("*").forEach((el) => {
+            const s = el.style;
+            s.maskImage = "none";
+            s.webkitMaskImage = "none";
+            s.mixBlendMode = "normal";
+            s.backdropFilter = "none";
+            s.webkitBackdropFilter = "none";
+          });
+        },
       });
       const link = document.createElement("a");
       link.download = `tasteti-${type.id}.png`;

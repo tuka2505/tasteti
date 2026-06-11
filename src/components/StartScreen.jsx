@@ -80,7 +80,8 @@ export default function StartScreen({ onStart }) {
             className="t-subtitle start-sub fade-in-up"
             style={{ animationDelay: "320ms" }}
           >
-            나만의 무언가를 찾고 계신가요? TasteTI가 도와드릴게요.
+            나만의 패션 취향이 궁금하다면? 10개의 질문에 답하면
+            나에게 꼭 맞는 취향 유형과 추천 브랜드를 알려드릴게요.
           </p>
 
           {/* Stats strip — adds substance & sets expectation */}

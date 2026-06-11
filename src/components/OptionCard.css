@@ -110,6 +110,8 @@
   font-weight: 500;
   color: var(--ink);
   transition: color 220ms ease;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .option-card__arrow {

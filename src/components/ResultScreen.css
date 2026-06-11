@@ -223,11 +223,13 @@
 .result-hero-name {
   font-size: clamp(40px, 6vw, 64px);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.15;
   letter-spacing: -0.03em;
   color: var(--on-dark);
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
   margin-bottom: 4px;
+  word-break: keep-all;
+  padding-bottom: 2px;
 }
 
 .result-hero-tagline {
@@ -236,6 +238,7 @@
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.9);
   letter-spacing: -0.01em;
+  word-break: keep-all;
 }
 
 .result-hero-desc {
@@ -243,6 +246,7 @@
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.78);
   max-width: 560px;
+  word-break: keep-all;
 }
 
 /* Keywords pills */
@@ -331,6 +335,7 @@
   letter-spacing: -0.02em;
   color: var(--ink);
   flex: 1;
+  word-break: keep-all;
 }
 
 .result-section-meta {
