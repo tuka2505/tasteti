@@ -4,12 +4,18 @@ import { Link } from "react-router-dom";
 import html2canvas from "html2canvas";
 import BrandCard from "./BrandCard.jsx";
 import PillButton from "./PillButton.jsx";
+import { types } from "../data/types.js";
 import "./ResultScreen.css";
+
+// All 8 taste types, used by the "다른 유형도 궁금하다면" accordion.
+const ALL_TYPES = Object.values(types);
 
 export default function ResultScreen({ result, onRestart }) {
   const { type, displayBrands } = result;
   const captureRef = useRef(null);
   const [copyState, setCopyState] = useState("idle"); // "idle" | "copied" | "error"
+  const [othersOpen, setOthersOpen] = useState(false);
+  const [openOtherId, setOpenOtherId] = useState(null);
 
   // Reflect this type on the document <title> so browser tabs / shared link
   // previews (in apps that read the title at runtime) show the right value.
@@ -114,6 +120,14 @@ export default function ResultScreen({ result, onRestart }) {
       </header>
 
       <div className="container result-container">
+        {/* Share-nudge banner — encourages spreading the result */}
+        <div className="result-share-banner fade-in-up">
+          <span className="result-share-banner__icon" aria-hidden="true">↗</span>
+          <p className="result-share-banner__text">
+            친구는 무슨 유형일까? <strong>결과를 공유</strong>해보세요.
+          </p>
+        </div>
+
         {/* ===== Capture area ===== */}
         <div className="result-capture" ref={captureRef}>
           {/* Hero card */}
@@ -136,6 +150,23 @@ export default function ResultScreen({ result, onRestart }) {
             </div>
 
             <div className="result-hero-overlay" />
+
+            {/* Per-type illustration — visually reinforces the type.
+                Square art on a soft frame so the light-bg illustration
+                reads cleanly over the gradient card. Hidden gracefully
+                if the asset is missing. */}
+            {type.illust && (
+              <figure className="result-hero-illust" aria-hidden="true">
+                <img
+                  src={type.illust}
+                  alt=""
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.parentElement.style.display = "none";
+                  }}
+                />
+              </figure>
+            )}
 
             <div className="result-hero-body">
               <div className="result-hero-meta">
@@ -163,6 +194,17 @@ export default function ResultScreen({ result, onRestart }) {
                   </span>
                 ))}
               </div>
+
+              {/* Rarity — scarcity cue to spark "how rare am I?" sharing */}
+              {typeof type.rarity === "number" && (
+                <p
+                  className="result-hero-rarity fade-in-up"
+                  style={{ animationDelay: "420ms" }}
+                >
+                  이 유형은 전체 사용자의{" "}
+                  <strong className="result-hero-rarity__num">{type.rarity}%</strong>
+                </p>
+              )}
             </div>
 
             {/* Bottom varied marquee inside the card */}
@@ -222,24 +264,24 @@ export default function ResultScreen({ result, onRestart }) {
 
         {/* CTAs — outside capture */}
         <div
-          className="result-cta-wrap fade-in-up"
+          className="result-cta-wrap result-cta-wrap--share fade-in-up"
           style={{ animationDelay: "440ms" }}
         >
-          <PillButton variant="primary" onClick={handleSaveImage}>
-            <span>결과 이미지 저장</span>
-            <span style={{ marginLeft: 8 }} aria-hidden="true">↓</span>
-          </PillButton>
-          <PillButton variant="secondary" onClick={handleCopyLink}>
+          <PillButton variant="primary" onClick={handleCopyLink}>
             <span>
               {copyState === "copied"
                 ? "복사 완료 ✓"
                 : copyState === "error"
                 ? "복사 실패"
-                : "링크 복사"}
+                : "링크 복사하고 공유하기"}
             </span>
             {copyState === "idle" && (
               <span style={{ marginLeft: 8 }} aria-hidden="true">⎘</span>
             )}
+          </PillButton>
+          <PillButton variant="secondary" onClick={handleSaveImage}>
+            <span>결과 이미지 저장</span>
+            <span style={{ marginLeft: 8 }} aria-hidden="true">↓</span>
           </PillButton>
           <PillButton variant="tertiary" onClick={onRestart}>
             다시 테스트하기
@@ -262,12 +304,68 @@ export default function ResultScreen({ result, onRestart }) {
           </div>
           <Link
             to={`/match?a=${type.id}`}
-            className="pill-btn pill-btn--tertiary result-match-cta__btn"
+            className="pill-btn pill-btn--primary result-match-cta__btn"
           >
             취향 궁합 보기
             <span style={{ marginLeft: 8 }} aria-hidden="true">→</span>
           </Link>
         </div>
+
+        {/* Other types — collapsible accordion */}
+        <section className="result-others fade-in-up" style={{ animationDelay: "600ms" }}>
+          <button
+            type="button"
+            className="result-others__toggle"
+            onClick={() => setOthersOpen((v) => !v)}
+            aria-expanded={othersOpen}
+          >
+            <span className="result-others__toggle-text">다른 유형도 궁금하다면</span>
+            <span className="result-others__chevron" aria-hidden="true">
+              {othersOpen ? "−" : "+"}
+            </span>
+          </button>
+
+          {othersOpen && (
+            <div className="result-others__body">
+              <div className="result-others__chips">
+                {ALL_TYPES.map((t) => {
+                  const isMine = t.id === type.id;
+                  const isOpen = openOtherId === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      className={
+                        "result-others__chip" +
+                        (isOpen ? " is-open" : "") +
+                        (isMine ? " is-mine" : "")
+                      }
+                      onClick={() =>
+                        setOpenOtherId((cur) => (cur === t.id ? null : t.id))
+                      }
+                      aria-expanded={isOpen}
+                    >
+                      {t.name}
+                      {isMine && <span className="result-others__mine-tag">내 유형</span>}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {openOtherId &&
+                (() => {
+                  const t = ALL_TYPES.find((x) => x.id === openOtherId);
+                  if (!t) return null;
+                  return (
+                    <div className="result-others__detail">
+                      <h5 className="result-others__detail-name">{t.name}</h5>
+                      <p className="result-others__detail-tagline">{t.tagline}</p>
+                    </div>
+                  );
+                })()}
+            </div>
+          )}
+        </section>
 
         {/* Live region for copy state */}
         <span className="result-sr-live" role="status" aria-live="polite">

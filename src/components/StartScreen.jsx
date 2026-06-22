@@ -14,6 +14,13 @@ const MARQUEE_KEYWORDS = [
   "GRUNGE VINTAGE",
 ];
 
+// 3-step service flow, illustrated. Images live in /public/illust.
+const FLOW_STEPS = [
+  { src: "/illust/flow-1-answer.png", label: "질문에 답하기" },
+  { src: "/illust/flow-2-analyze.png", label: "취향 분석" },
+  { src: "/illust/flow-3-result.png", label: "결과 확인" },
+];
+
 export default function StartScreen({ onStart }) {
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
 
@@ -105,6 +112,32 @@ export default function StartScreen({ onStart }) {
               <span className="start-stats__label">진단 소요</span>
             </li>
           </ul>
+
+          {/* Service flow — 3 illustrated steps */}
+          <ol
+            className="start-flow fade-in-up"
+            style={{ animationDelay: "410ms" }}
+            aria-label="이용 방법 3단계"
+          >
+            {FLOW_STEPS.map((step, i) => (
+              <li key={step.src} className="start-flow__step">
+                <span className="start-flow__media">
+                  <img
+                    src={step.src}
+                    alt=""
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.visibility = "hidden";
+                    }}
+                  />
+                  <span className="start-flow__num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                </span>
+                <span className="start-flow__label">{step.label}</span>
+              </li>
+            ))}
+          </ol>
 
           <div
             className="start-cta-wrap fade-in-up"
